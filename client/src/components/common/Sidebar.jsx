@@ -39,6 +39,7 @@ export const Sidebar = ({ collapsed, onToggleCollapse }) => {
           { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
           { name: 'Timetable', path: '/admin/timetable', icon: Calendar },
           { name: 'Attendance', path: '/admin/attendance', icon: CheckSquare },
+          { name: 'Homework', path: '/admin/homework', icon: ClipboardList },
           { name: 'Announcements', path: '/announcements', icon: Bell },
           { name: 'Books/Resources', path: '/books', icon: BookOpen },
           { name: 'Students', path: '/admin/students', icon: GraduationCap },

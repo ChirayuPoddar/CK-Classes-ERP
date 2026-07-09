@@ -19,7 +19,7 @@ export const DashboardLayout = () => {
     setCollapsed(!collapsed)
   }
 
-  const isNoNavbarPage = ['/admin/students', '/admin/teachers', '/admin/subjects', '/admin/timetable', '/admin/attendance', '/admin/attendance/history', '/admin/attendance/analytics', '/students', '/teachers', '/subjects', '/admin/fees'].includes(location.pathname)
+  const isNoNavbarPage = ['/admin/students', '/admin/teachers', '/admin/subjects', '/admin/timetable', '/admin/attendance', '/admin/attendance/history', '/admin/attendance/analytics', '/students', '/teachers', '/subjects', '/admin/fees', '/admin/homework', '/teacher/homework', '/student/homework'].includes(location.pathname)
 
   return (
     <div className={cn("bg-[#F8F9FB] text-[var(--text-primary)]", isNoNavbarPage ? "h-screen overflow-hidden" : "min-h-screen")}>

@@ -12,6 +12,7 @@ const periodRoutes = require('./routes/periodRoutes')
 const attendanceRoutes = require('./routes/attendanceRoutes')
 const feeStructureRoutes = require('./routes/feeStructureRoutes')
 const studentFeeRoutes = require('./routes/studentFeeRoutes')
+const homeworkRoutes = require('./routes/homeworkRoutes')
 
 const app = express()
 
@@ -48,6 +49,7 @@ app.use('/api/v1/periods', periodRoutes)
 app.use('/api/v1/attendance', attendanceRoutes)
 app.use('/api/v1/fee-structures', feeStructureRoutes)
 app.use('/api/v1/student-fees', studentFeeRoutes)
+app.use('/api/v1/homework', homeworkRoutes)
 
 // Universal fallback
 app.use((req, res, next) => {

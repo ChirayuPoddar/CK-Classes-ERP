@@ -313,9 +313,6 @@ export default function Students() {
     setValidationErrors({})
     setUploadProgressMsg('')
 
-    // Log the request payload during development
-    console.log('[DEBUG] POST/PUT /students Request Payload:', formFields)
-
     // Client-side validations
     if (!formFields.firstName.trim()) {
       setSubmitting(false)
@@ -358,9 +355,6 @@ export default function Students() {
         res = await api.post('/students', formFields)
       }
 
-      // Log successful response
-      console.log('[DEBUG] POST/PUT /students Response:', res)
-
       if (res && res.success) {
         const studentId = res.data._id || res.data.id
 
@@ -369,13 +363,10 @@ export default function Students() {
           setUploadProgressMsg('Uploading profile image...')
           const photoData = new FormData()
           photoData.append('photo', formPhotoFile)
-          const photoRes = await api.post(`/students/${studentId}/photo`, photoData, {
+          await api.post(`/students/${studentId}/photo`, photoData, {
             headers: { 'Content-Type': 'multipart/form-data' }
           })
-          console.log('[DEBUG] Photo Upload Response:', photoRes)
         }
-
-
 
         showToast('success', currentStudent ? 'Student details updated successfully' : 'Student registered successfully')
         setIsAddEditModalOpen(false)
@@ -385,8 +376,6 @@ export default function Students() {
         showToast('error', res.message || 'Operation failed')
       }
     } catch (err) {
-      console.error('[DEBUG] POST/PUT /students API Exception:', err)
-      
       const msg = err.message || 'An error occurred during save'
       setFormError(msg)
       showToast('error', msg)
@@ -397,7 +386,6 @@ export default function Students() {
           fieldErrors[e.field] = e.message
         })
         setValidationErrors(fieldErrors)
-        console.log('[DEBUG] Mapped Field Validation Errors:', fieldErrors)
       }
     } finally {
       setSubmitting(false)

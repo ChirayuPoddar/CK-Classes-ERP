@@ -25,6 +25,7 @@ import Attendance from '@/pages/admin/Attendance'
 import AttendanceHistory from '@/pages/admin/AttendanceHistory'
 import AttendanceAnalytics from '@/pages/admin/AttendanceAnalytics'
 import FeeManagement from '@/pages/admin/FeeManagement'
+import Homework from '@/pages/admin/Homework'
 
 export const AppRoutes = () => {
   return (
@@ -67,6 +68,7 @@ export const AppRoutes = () => {
         <Route path="attendance" element={<Attendance />} />
         <Route path="attendance/history" element={<AttendanceHistory />} />
         <Route path="attendance/analytics" element={<AttendanceAnalytics />} />
+        <Route path="homework" element={<Homework />} />
         <Route path="users" element={<AdminDashboard />} />
         <Route path="fees" element={<FeeManagement />} />
         <Route path="reports" element={<AdminDashboard />} />
@@ -86,7 +88,7 @@ export const AppRoutes = () => {
       >
         <Route index element={<TeacherDashboard />} />
         <Route path="attendance" element={<TeacherDashboard />} />
-        <Route path="homework" element={<TeacherDashboard />} />
+        <Route path="homework" element={<Homework />} />
         <Route path="settings" element={<TeacherDashboard />} />
       </Route>
 
@@ -103,7 +105,7 @@ export const AppRoutes = () => {
       >
         <Route index element={<StudentDashboard />} />
         <Route path="attendance" element={<StudentDashboard />} />
-        <Route path="homework" element={<StudentDashboard />} />
+        <Route path="homework" element={<Homework />} />
         <Route path="fees" element={<StudentDashboard />} />
         <Route path="settings" element={<StudentDashboard />} />
       </Route>

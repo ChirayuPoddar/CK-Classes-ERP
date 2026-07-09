@@ -24,6 +24,13 @@ const uploadPhoto = multer({
 const documentFilter = (req, file, cb) => {
   const allowedMimetypes = [
     'application/pdf',
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'application/vnd.ms-powerpoint',
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'text/plain',
     'image/jpeg',
     'image/jpg',
     'image/png'
@@ -31,14 +38,14 @@ const documentFilter = (req, file, cb) => {
   if (allowedMimetypes.includes(file.mimetype)) {
     cb(null, true)
   } else {
-    cb(new Error('Invalid document type. Allowed formats: pdf, jpg, jpeg, png'), false)
+    cb(new Error('Invalid document type. Allowed formats: pdf, doc, docx, ppt, pptx, xls, xlsx, txt, png, jpg, jpeg'), false)
   }
 }
 
 const uploadDocument = multer({
   storage: storage,
   limits: {
-    fileSize: 10 * 1024 * 1024 // 10MB
+    fileSize: 20 * 1024 * 1024 // 20MB
   },
   fileFilter: documentFilter
 })
