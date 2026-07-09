@@ -135,7 +135,7 @@ export default function Teachers() {
 
   useEffect(() => {
     fetchTeachers()
-  }, [page, statusFilter, sortField, sortOrder])
+  }, [page, statusFilter, sortField, sortOrder, search])
 
   const handleSearchSubmit = (e) => {
     e.preventDefault()
@@ -1022,7 +1022,7 @@ export default function Teachers() {
             type="text"
             placeholder="Search by ID, name, email or phone..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             className="w-full h-10 pl-11 pr-5 rounded-full border border-slate-200 text-xs font-semibold focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none bg-slate-50/50"
           />
           <Search className="absolute left-4 top-2.5 h-4.5 w-4.5 text-slate-400" />

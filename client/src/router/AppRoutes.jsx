@@ -24,6 +24,7 @@ import Timetable from '@/pages/admin/Timetable'
 import Attendance from '@/pages/admin/Attendance'
 import AttendanceHistory from '@/pages/admin/AttendanceHistory'
 import AttendanceAnalytics from '@/pages/admin/AttendanceAnalytics'
+import FeeManagement from '@/pages/admin/FeeManagement'
 
 export const AppRoutes = () => {
   return (
@@ -67,7 +68,7 @@ export const AppRoutes = () => {
         <Route path="attendance/history" element={<AttendanceHistory />} />
         <Route path="attendance/analytics" element={<AttendanceAnalytics />} />
         <Route path="users" element={<AdminDashboard />} />
-        <Route path="fees" element={<AdminDashboard />} />
+        <Route path="fees" element={<FeeManagement />} />
         <Route path="reports" element={<AdminDashboard />} />
         <Route path="settings" element={<AdminDashboard />} />
       </Route>
